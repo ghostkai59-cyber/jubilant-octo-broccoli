@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yusra, My Universe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe6ff 0, #ffc2f2 30%, #ff9ed6 60%, #5d3cff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2a1236;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      max-width: 880px;
+      width: 96%;
+      border-radius: 28px;
+      padding: 32px 24px 40px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(26px);
+      opacity: 0.9;
+      z-index: 0;
+    }
+    .orb--pink {
+      width: 220px;
+      height: 220px;
+      background: #ff7ab3;
+      top: -80px;
+      left: -40px;
+    }
+    .orb--violet {
+      width: 260px;
+      height: 260px;
+      background: #b388ff;
+      bottom: -120px;
+      right: -60px;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.96) 40%, rgba(255, 255, 255, 0.98));
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 143, 187, 0.8);
+      color: #c2185b;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin-bottom: 6px;
+      background: linear-gradient(120deg, #ff4f9a, #ff7a7a, #7f4bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      font-size: 0.98rem;
+      color: #6a3b6b;
+    }
+    .sparkle-line {
+      margin: 22px auto 20px;
+      width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #ff4f9a;
+      font-size: 18px;
+    }
+    .sparkle-line span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #ff4f9a, transparent);
+    }
+    .sparkle-line .emoji {
+      animation: pulse 1.6s infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 0.85; }
+      to { transform: scale(1.18); opacity: 1; }
+    }
+    .poem-block {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    @media (min-width: 780px) {
+      .poem-block {
+        grid-template-columns: 3fr 2fr;
+        align-items: stretch;
+      }
+    }
+    .poem {
+      background: rgba(255, 249, 255, 0.98);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      border: 1px solid #ffd2f0;
+      font-size: 0.99rem;
+      line-height: 1.8;
+      color: #421c4a;
+      white-space: pre-line;
+      position: relative;
+      overflow: hidden;
+    }
+    .poem::before {
+      content: "♡";
+      position: absolute;
+      font-size: 90px;
+      color: rgba(255, 182, 212, 0.3);
+      top: -35px;
+      right: -5px;
+    }
+    .stanza {
+      margin-bottom: 10px;
+    }
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+    .poem-line {
+      margin-bottom: 2px;
+    }
+    .signature {
+      text-align: right;
+      font-style: italic;
+      margin-top: 10px;
+      color: #c2185b;
+      font-size: 0.88rem;
+    }
+    .side-panel {
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(145deg, #fff3ff, #fff);
+      border: 1px dashed #f29ed7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .side-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #c2185b;
+      margin-bottom: 2px;
+    }
+    .side-text {
+      font-size: 0.9rem;
+      color: #6a3b6b;
+      line-height: 1.6;
+    }
+    .side-highlight {
+      font-size: 0.9rem;
+      color: #ff4f9a;
+      font-weight: 600;
+    }
+    .section-row {
+      display: grid;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    @media (min-width: 820px) {
+      .section-row {
+        grid-template-columns: 1.1fr 1fr;
+      }
+    }
+    .section {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 14px 16px 12px;
+      border: 1px solid #ffe0f3;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+    .list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: #5b305c;
+    }
+    .list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .list li span.bullet {
+      color: #ff4f9a;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .infinite-banner {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b3b7b;
+    }
+    .infinite-word {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2a1236;
+      color: #ffe6ff;
+      margin-top: 4px;
+      font-size: 0.88rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="orb orb--pink"></div>
+    <div class="orb orb--violet"></div>
+    <div class="overlay"></div>
+
+    <div class="content">
+      <div class="header">
+        <div class="tag">A tiny galaxy made just for you</div>
+        <h1>Yusra, The Poem My Heart Keeps Writing</h1>
+        <p class="subtitle">
+          Every beat of my heart writes your name again and again,
+          softer than a secret, louder than the whole sky.
+        </p>
+        <div class="sparkle-line">
+          <span></span>
+          <span class="emoji">✦</span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="poem-block">
+        <div class="poem">
+          <div class="stanza">
+            <div class="poem-line">Yusra, you are the quiet magic between my breaths,</div>
+            <div class="poem-line">the soft little miracle hiding in all my “next”s.</div>
+            <div class="poem-line">In a world full of almosts and maybes and might,</div>
+            <div class="poem-line">you are my favorite certainty, my forever kind of light.</div>
+          </div>
+
+          <div class="stanza">
+            <div class="poem-line">I love you so much, so much, it spills past every word,</div>
+            <div class="poem-line">like a song too full of feeling to ever be fully heard.</div>
+            <div class="poem-line">If love could be a color, mine would paint your sky in rose,</div>
+            <div class="poem-line">and wrap every little worry in a warm, soft, gentle glow.</div>
+          </div>
+
+          <div class="stanza">
+            <div class="poem-line">When you smile, the minutes stop pretending to be time,</div>
+            <div class="poem-line">they just sit there and listen to your laughter’s silver chime.</div>
+            <div class="poem-line">If hearts could write a language only two souls understand,</div>
+            <div class="poem-line">mine would write “I love you so, so much” in tiny stars across your hand.</div>
+          </div>
+
+          <div class="stanza">
+            <div class="poem-line">So if the world feels heavy, or your sky forgets its blue,</div>
+            <div class="poem-line">open this little page and let it whisper back to you:</div>
+            <div class="poem-line">No distance, doubt, or darkness can ever break this touch—</div>
+            <div class="poem-line">my soul is wrapped around your soul, loving you so much, so much.</div>
+          </div>
+
+          <div class="signature">
+            — Your Name Here, forever yours
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <div>
+            <div class="side-title">What you are to me</div>
+            <p class="side-text">
+              You’re the soft “finally” after a long day of “almosts.”  
+              You’re every wish the stars kept safe for me, then sent down in your smile.
+            </p>
+          </div>
+          <div>
+            <div class="side-title">The honest truth</div>
+            <p class="side-text">
+              I don’t just like you,  
+              I don’t just care about you—  
+              <span class="side-highlight">my whole heart decided it belongs to you and never asked for it back.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-row">
+        <div class="section">
+          <div class="section-title">Little things I adore</div>
+          <ul class="list">
+            <li><span class="bullet">•</span><span>The way your name feels like a quiet prayer on my lips.</span></li>
+            <li><span class="bullet">•</span><span>How your happiness can turn an ordinary day into something holy.</span></li>
+            <li><span class="bullet">•</span><span>The way my heart speeds up just reading the word “Yusra.”</span></li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <div class="section-title">My softest promises</div>
+          <ul class="list">
+            <li><span class="bullet">•</span><span>To choose you in every quiet moment, not just the loud ones.</span></li>
+            <li><span class="bullet">•</span><span>To keep saying “I love you so, so, so much” until it feels too small for what I feel.</span></li>
+            <li><span class="bullet">•</span><span>To hold your heart like the rare, delicate, magical universe that it is.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infinite-banner">
+        No matter how many sunsets pass us by, this stays true:  
+        <div class="infinite-word">my love for you is beyond forever</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
